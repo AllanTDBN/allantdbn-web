@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bancor, DEG, Libra, XRP y Metal Dollar. La tabla comparativa definitiva — AllanTDBN</title>
+  <meta name="description" content="La comparación final de la serie sobre la canasta de monedas como solución monetaria: Bancor, DEG, Libra, XRP y Metal Dollar, lado a lado, dimensión por dimensión." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --bg:#0A1628; --card:#0F1E33; --deep:#070F1C;
+      --line:rgba(255,255,255,0.07); --line-gold:rgba(201,168,76,0.22);
+      --gold:#C9A84C; --gold-dim:rgba(201,168,76,0.09);
+      --blue:#2E86DE; --blue-dim:rgba(46,134,222,0.09);
+      --green:#27AE60; --green-dim:rgba(39,174,96,0.09);
+      --red:#E74C3C; --red-dim:rgba(231,76,60,0.09);
+      --teal:#1ABC9C; --teal-dim:rgba(26,188,156,0.09);
+      --orange:#E67E22; --orange-dim:rgba(230,126,34,0.09);
+      --text:#F0EDE5; --text2:#A8B4C4; --dim:#546070;
+      --mono:'JetBrains Mono',monospace; --sans:'Inter',system-ui,sans-serif;
+      --rainbow:linear-gradient(90deg,#e74c3c,#e67e22,#f1c40f,#27ae60,#2e86de,#9b59b6);
+    }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text2); font-family:var(--sans); font-size:16px; line-height:1.75; }
+    #prog { position:fixed; top:0; left:0; height:3px; background:var(--rainbow); width:0%; z-index:200; transition:width .1s linear; }
+    .hero { position:relative; overflow:hidden; background:var(--deep); padding:88px 32px 72px; text-align:center; border-bottom:1px solid var(--line); }
+    .hero::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--rainbow); }
+    .hero::after { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(201,168,76,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.025) 1px,transparent 1px); background-size:64px 64px; pointer-events:none; }
+    .hero-inner { position:relative; z-index:1; max-width:900px; margin:0 auto; }
+    .hero-tag { font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--gold); text-transform:uppercase; margin-bottom:24px; display:inline-block; }
+    .hero h1 { font-size:clamp(20px,3.5vw,38px); font-weight:900; line-height:1.12; color:var(--text); letter-spacing:-.03em; margin-bottom:14px; }
+    .hero h1 em { font-style:normal; color:var(--teal); }
+    .hero-sub { font-size:clamp(14px,2vw,17px); color:var(--text2); line-height:1.75; max-width:700px; margin:0 auto 40px; text-align:center; }
+    .hero-stats { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .hstat-box { border-radius:8px; padding:12px 16px; text-align:center; flex:1 1 140px; max-width:180px; }
+    .hstat-v { font-family:var(--mono); font-size:16px; font-weight:800; margin-bottom:4px; }
+    .hstat-l { font-size:10px; color:var(--dim); line-height:1.4; }
+    .wrap { max-width:920px; margin:0 auto; padding:64px 32px 80px; }
+    .sec { margin-bottom:72px; }
+    .sec-tag { font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--gold); text-transform:uppercase; margin-bottom:14px; }
+    .sec h2 { font-size:clamp(18px,3vw,28px); font-weight:800; color:var(--text); line-height:1.2; margin-bottom:24px; letter-spacing:-.02em; }
+    h3 { font-size:16px; font-weight:700; color:var(--text); margin:28px 0 10px; }
+    p { margin-bottom:18px; color:var(--text2); text-align:justify; }
+    p:last-child { margin-bottom:0; }
+    strong { color:var(--text); font-weight:600; }
+    .fn-ref { font-family:var(--mono); font-size:10px; color:var(--gold); font-weight:700; vertical-align:super; text-decoration:none; margin-left:1px; }
+    .div { height:1px; background:linear-gradient(90deg,transparent,var(--line-gold),transparent); margin:64px 0; }
+    .ibox { border-radius:8px; padding:20px 24px; margin:24px 0; }
+    .ibox-gold { background:var(--gold-dim); border:1px solid var(--line-gold); border-left:3px solid var(--gold); }
+    .ibox-teal { background:var(--teal-dim); border:1px solid rgba(26,188,156,0.25); border-left:3px solid var(--teal); }
+    .ibox-blue { background:var(--blue-dim); border:1px solid rgba(46,134,222,0.2); border-left:3px solid var(--blue); }
+    .ibox-orange { background:var(--orange-dim); border:1px solid rgba(230,126,34,0.2); border-left:3px solid var(--orange); }
+    .ibox-red { background:var(--red-dim); border:1px solid rgba(231,76,60,0.2); border-left:3px solid var(--red); }
+    .ibox-tag { font-family:var(--mono); font-size:10px; letter-spacing:.12em; font-weight:700; text-transform:uppercase; margin-bottom:10px; }
+    .ibox p { font-size:14px; margin:0; line-height:1.75; text-align:left; }
+
+    /* COMPARISON TABLE */
+    .cmp-wrap { overflow-x:auto; margin:28px 0; border-radius:8px; border:1px solid var(--line); }
+    .cmp-table { width:100%; border-collapse:collapse; font-size:12.5px; min-width:760px; }
+    .cmp-table th { font-family:var(--mono); font-size:10px; letter-spacing:.04em; text-transform:uppercase; padding:12px 12px; text-align:left; border-bottom:1px solid var(--line); background:var(--card); color:var(--gold); }
+    .cmp-table th.row-label-col { color:var(--dim); width:15%; }
+    .cmp-table td { padding:12px 12px; border-bottom:1px solid var(--line); border-left:1px solid var(--line); vertical-align:top; color:var(--text2); line-height:1.6; }
+    .cmp-table tr:last-child td { border-bottom:none; }
+    .cmp-table td.row-label { font-weight:700; color:var(--text); background:rgba(255,255,255,0.02); border-left:none; }
+    .cmp-table td.yes { color:#7ECDA0; }
+    .cmp-table td.no { color:#E8A09A; }
+    .cmp-table td.partial { color:#F1C40F; }
+    .cmp-table td.excellent { color:#C9A0DB; font-weight:600; }
+
+    /* FINAL */
+    .final { position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line-gold); border-radius:8px; padding:48px 40px; margin-top:64px; text-align:center; }
+    .final::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--rainbow); }
+    .final-tag { font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--gold); text-transform:uppercase; margin-bottom:20px; }
+    .final p { font-size:clamp(14px,2.5vw,18px); color:var(--text); line-height:1.75; max-width:680px; margin:0 auto 14px; font-weight:500; text-align:center; }
+    .final p:last-child { margin-bottom:0; }
+    .final strong { color:var(--gold); }
+    .footnotes { border-top:1px solid var(--line); padding-top:48px; margin-top:64px; }
+    .fn-title { font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--dim); text-transform:uppercase; margin-bottom:28px; }
+    .fn { display:flex; gap:14px; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+    .fn:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .fn-n { flex-shrink:0; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--gold); padding-top:2px; }
+    .fn-text { font-size:12px; color:var(--dim); line-height:1.65; text-align:left; }
+    .fn-text a { color:var(--gold); text-decoration:underline; text-underline-offset:3px; }
+    .disclaimer { text-align:center; padding:32px; font-size:12px; color:var(--dim); border-top:1px solid var(--line); margin-top:48px; }
+    @media(max-width:600px){ .hero,.wrap{padding-left:18px;padding-right:18px} .final{padding:28px 18px} }
+  </style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Cierre de serie · La tabla comparativa</div>
+    <h1>Bancor, DEG, Libra, XRP<br>y <em>Metal Dollar.</em></h1>
+    <p class="hero-sub" style="margin-bottom:8px">La tabla comparativa definitiva.</p>
+    <p class="hero-sub">Ochenta años de intentos por resolver el mismo problema monetario terminan aquí: una comparación directa entre los cinco activos de esta serie, dimensión por dimensión, para ver qué arquitectura resuelve mejor cada parte del problema.</p>
+    <div class="hero-stats">
+      <div class="hstat-box" style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25)">
+        <div class="hstat-v" style="color:var(--gold)">5</div>
+        <div class="hstat-l">intentos, un mismo problema de fondo</div>
+      </div>
+      <div class="hstat-box" style="background:rgba(46,134,222,0.08);border:1px solid rgba(46,134,222,0.25)">
+        <div class="hstat-v" style="color:var(--blue)">100B</div>
+        <div class="hstat-l">XRP creados en un único evento, 2012<a href="#fn1" class="fn-ref">[1]</a></div>
+      </div>
+      <div class="hstat-box" style="background:rgba(26,188,156,0.08);border:1px solid rgba(26,188,156,0.25)">
+        <div class="hstat-v" style="color:var(--teal)">4 de 5</div>
+        <div class="hstat-l">son estructuralmente multiemisores</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="sec">
+    <div class="sec-tag">Introducción</div>
+    <h2>Por qué esta tabla cierra la serie</h2>
+    <p>A lo largo de esta serie revisamos cinco intentos de resolver el mismo problema: cómo construir una unidad de valor que no dependa de una sola parte controladora. Cada uno se diseñó en un contexto histórico distinto, con herramientas y restricciones distintas, y hasta ahora los analizamos por separado, artículo por artículo. Esta tabla los pone lado a lado, en las mismas dimensiones, para responder la pregunta que quedó abierta: de los cinco, ¿cuál estructura resuelve mejor cada parte del problema?</p>
+    <p>Uno de los cinco —XRP— aparece con frecuencia en comparaciones de este tipo, incluido el libro de Hoover Institution revisado en el artículo anterior. Pero esa comparación funciona a nivel de <strong>función</strong> —XRP también sirve como activo puente entre monedas—, no a nivel de <strong>arquitectura</strong>. La tabla siguiente muestra exactamente dónde se separa uno del otro, dimensión por dimensión.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-tag">La comparación</div>
+    <h2>Bancor · DEG · Libra · XRP · Metal Dollar</h2>
+    <div class="cmp-wrap">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th class="row-label-col">Dimensión</th>
+            <th>Bancor (1944)</th>
+            <th>DEG (1969-73)</th>
+            <th>Libra / Diem (2019-22)</th>
+            <th>XRP (2012-hoy)</th>
+            <th>Metal Dollar / XMD (hoy)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label">Tipo de ancla</td>
+            <td class="yes">Oro únicamente — activo real, estable y de alta liquidez histórica</td>
+            <td class="partial">Canasta de 5 monedas soberanas — diversificación limitada</td>
+            <td class="yes">Canasta multi-moneda (diseño original)</td>
+            <td class="no">Ninguna — criptoactivo sin respaldo</td>
+            <td class="yes">Canasta multiemisora de stablecoins</td>
+          </tr>
+          <tr>
+            <td class="row-label">¿Multiemisor?</td>
+            <td class="yes">Sí — cualquier banco central aporta oro y recibe bancor</td>
+            <td class="partial">Sí, pero acotado — limitado a las cinco potencias con capacidad de emitir DEG; sectores como el banco central de China han pedido ampliarlo<a href="#fn2" class="fn-ref">[2]</a></td>
+            <td class="yes">Sí — diseño original con múltiples emisores de distintas monedas y lugares (esto cambió después, ver artículo anterior)</td>
+            <td class="no">No — oferta fija de 100.000 millones creada en un único evento de génesis<a href="#fn1" class="fn-ref">[1]</a></td>
+            <td class="yes">Sí — múltiples instituciones pueden emitir hacia la canasta, sujeto a aprobación de la Metal DAO</td>
+          </tr>
+          <tr>
+            <td class="row-label">Mecanismo de conversión</td>
+            <td class="partial">Unidireccional: oro → bancor, nunca al revés</td>
+            <td class="partial">Asignación por cuota vía FMI; sin mint/redeem abierto</td>
+            <td class="yes">Mint/redeem 1:1 vía la Asociación emisora</td>
+            <td class="no">No aplica — no hay activo de respaldo que convertir</td>
+            <td class="excellent">Bidireccional y programable, vía contrato inteligente</td>
+          </tr>
+          <tr>
+            <td class="row-label">Gobernanza</td>
+            <td class="partial">Junta de Gobierno de la Unión de Compensación, con ajuste simétrico obligatorio — peca de centralización al concentrar la decisión en una sola junta</td>
+            <td class="partial">Junta de Gobernadores del FMI, revisión quinquenal — institucional, pero sin ajuste simétrico</td>
+            <td class="no">Libra/Diem Association — consorcio privado cerrado (~27 miembros)</td>
+            <td class="no">Validadores de la XRPL a nivel de consenso; oferta y distribución inicial decididas unilateralmente por los fundadores</td>
+            <td class="excellent">Metal DAO — gobernanza descentralizada en protocolo, un nivel superior frente a las juntas centralizadas de los predecesores</td>
+          </tr>
+          <tr>
+            <td class="row-label">Rol frente al comercio real</td>
+            <td class="partial">Diseñado para canalizar todo el comercio internacional (nunca implementado)</td>
+            <td class="no">Reserva ocasional entre bancos centrales, no canal de comercio corriente</td>
+            <td class="no">Nunca llegó a producción</td>
+            <td class="partial">Activo puente en corredores específicos de Ripple (ODL), no comercio general<a href="#fn3" class="fn-ref">[3]</a></td>
+            <td class="yes">Uso dual: settlement institucional y efectivo digital de uso corriente para personas, como cualquier stablecoin</td>
+          </tr>
+          <tr>
+            <td class="row-label">Supply manejable<a href="#fn2" class="fn-ref">[2]</a></td>
+            <td class="partial">Solo emisión (oro → bancor), sin mecanismo de redención — la oferta puede crecer, pero no contraerse</td>
+            <td class="no">Asignaciones fijas por decisión puntual del FMI, sin mint/redeem dinámico ni participación abierta</td>
+            <td class="partial">Mint/redeem 1:1, pero controlado exclusivamente por la Asociación emisora — participación abierta al usuario final, no a nuevos emisores</td>
+            <td class="no">Oferta fija desde el génesis — no hay mint ni redención posible, ni participación de terceros</td>
+            <td class="yes">Mint/redeem programable, abierto a múltiples instituciones aprobadas por la DAO</td>
+          </tr>
+          <tr>
+            <td class="row-label">Valor estable</td>
+            <td class="yes">Anclado a oro — considerado el activo más estable disponible en su época</td>
+            <td class="yes">Diversificado en 5 monedas por diseño, para atenuar la volatilidad de cualquier componente individual</td>
+            <td class="yes">Diseñado explícitamente como stablecoin, respaldo 1:1</td>
+            <td class="no">Activo volátil — sin mecanismo de estabilización, volatilidad anualizada de 100-130% en 2025<a href="#fn4" class="fn-ref">[4]</a></td>
+            <td class="yes">Diseñado explícitamente como stablecoin en canasta</td>
+          </tr>
+          <tr>
+            <td class="row-label">Escalabilidad</td>
+            <td class="partial">Diseñado para escalar a todo el comercio internacional, pero nunca implementado — sin prueba real</td>
+            <td class="no">Desde 1973 hasta hoy solo 5 emisores</td>
+            <td class="partial">Arquitectura pensada para escalar globalmente, pero nunca llegó a producción</td>
+            <td class="no">ODL no escala a múltiples emisores: cada corredor nuevo requiere su propio par de market makers dedicados, y ODL en sí no corre sobre blockchain — es una capa de intermediarios coordinando conversiones fuera de la cadena<a href="#fn3" class="fn-ref">[3]</a></td>
+            <td class="yes">Construido directamente sobre blockchain (XPR Network, próximamente también Ethereum), convertibilidad entre dos monedas en dos pasos siempre, sin el problema de corredores</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <section class="sec">
+    <div class="sec-tag">La distinción central</div>
+    <h2>Por qué el multiemisor importa tanto como el peg</h2>
+    <div class="ibox ibox-orange">
+      <div class="ibox-tag" style="color:var(--orange)">La propiedad que XRP no tiene</div>
+      <p>En los cuatro casos que sí funcionan como canasta —Bancor, DEG, Libra y Metal Dollar—, el sistema está diseñado para que <strong>terceros puedan sumarse después de la creación del activo</strong>, aportando su propia moneda, su propio oro, o su propio stablecoin al pool común. Esa es la propiedad que permite que una canasta crezca, se diversifique, y reduzca su dependencia de un solo emisor con el tiempo.</p>
+      <p>XRP no tiene esa propiedad porque nunca fue diseñado para tenerla: los 100.000 millones de unidades se crearon en un único evento de génesis en 2012, sin mecanismo de emisión posterior ni forma de que un tercero contribuya al "respaldo" del activo —porque, a diferencia de los otros cuatro, XRP no tiene ningún activo de respaldo que diversificar. Es un criptoactivo volátil que cumple una función de puente transitorio en corredores específicos, no una canasta en ningún sentido estructural del término.</p>
+    </div>
+    <p>Esto no invalida la comparación de función que hace el libro de Hoover —ambos, en efecto, sirven para mover valor entre monedas distintas—. Pero si el objetivo es evaluar cuál de estos cinco activos resuelve el problema que motivó a Keynes en 1944 —una unidad de valor que no dependa de una sola parte y que pueda escalar sumando participantes—, XRP queda fuera de esa categoría por diseño, mientras que Metal Dollar es, de los cinco, el único que combina la propiedad multiemisora del Bancor y el DEG con la convertibilidad bidireccional que ninguno de los intentos anteriores logró implementar.</p>
+  </section>
+
+  <div class="footnotes">
+    <div class="fn-title">Notas y referencias</div>
+    <div class="fn" id="fn1"><div class="fn-n">[1]</div><div class="fn-text">XRP Ledger Foundation / múltiples fuentes de mercado (2026). Confirma que los 100.000 millones de XRP se crearon en un único evento de génesis en 2012, sin mecanismo de minería ni emisión posterior — la oferta total quedó fija desde el lanzamiento del ledger.</div></div>
+    <div class="fn" id="fn2"><div class="fn-n">[2]</div><div class="fn-text">Zhou, X. (2009, 23 de marzo). "Reform the International Monetary System." Ensayo del Gobernador del Banco Popular de China, publicado también como BIS Review 41/2009, ya citado en el artículo anterior de esta serie, que pide expandir el rol del DEG como moneda de reserva y describe explícitamente la meta de una oferta manejable ("manageable supply") para la moneda de reserva propuesta. <a href="https://www.bis.org/review/r090402c.htm" target="_blank" rel="noopener">bis.org</a></div></div>
+    <div class="fn" id="fn3"><div class="fn-n">[3]</div><div class="fn-text">Ripple (documentación de producto). On-Demand Liquidity (ODL) opera mediante corredores específicos entre pares de monedas, cada uno sostenido por market makers dedicados a ese par — no es un mecanismo de interoperabilidad general entre múltiples emisores. <a href="https://ripple.com/insights/on-demand-liquidity-for-corporate-enterprises-international-trade-finance/" target="_blank" rel="noopener">ripple.com</a></div></div>
+    <div class="fn" id="fn4"><div class="fn-n">[4]</div><div class="fn-text">Datos de mercado (2025, primer trimestre). La volatilidad realizada anualizada de XRP se movió entre 100% y 130% durante el período, consistente con su clasificación académica como criptoactivo no anclado ("unpegged"), no como stablecoin.</div></div>
+  </div>
+
+  <div class="disclaimer">Este análisis es de carácter histórico, académico y educativo, y no constituye asesoría financiera ni una recomendación de inversión.</div>
+
+</div>
+</body>
+</html>
